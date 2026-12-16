@@ -9,21 +9,21 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 88px;
-    background-color: #060a17;
-    color: #f1f5f9;
+    background-color: #ffffff;
+    color: #0f172a;
   }
 
   body {
     overflow-x: hidden;
-    background-color: #060a17;
-    color: #f1f5f9;
+    background-color: #ffffff;
+    color: #0f172a;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   ::selection {
-    background-color: rgba(56, 189, 248, 0.3);
-    color: #ffffff;
+    background-color: rgba(14, 165, 233, 0.2);
+    color: #0f172a;
   }
 }
 

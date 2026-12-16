@@ -30,9 +30,9 @@ const COMMITTEE_MEMBERS: CommitteeMember[] = [
     focus:
       "Founded The Justapedia Foundation in October 2022 and leads its global mission to keep objective, fact-based encyclopedic knowledge free in perpetuity.",
     icon: Crown,
-    badgeColor: "border-amber-400/40 bg-amber-400/15 text-amber-300",
-    iconBg: "from-amber-400 to-orange-500 shadow-amber-500/35",
-    spotlight: "rgba(251, 191, 36, 0.16)",
+    badgeColor: "border-amber-200 bg-amber-50 text-amber-800",
+    iconBg: "from-amber-500 to-orange-600 shadow-amber-500/25",
+    spotlight: "rgba(245, 158, 11, 0.12)",
   },
   {
     name: "Sean Fussell",
@@ -40,9 +40,9 @@ const COMMITTEE_MEMBERS: CommitteeMember[] = [
     focus:
       "Oversees financial stewardship, nonprofit accountability, and sustainable resource allocation for server infrastructure and platform operations.",
     icon: Landmark,
-    badgeColor: "border-emerald-400/40 bg-emerald-400/15 text-emerald-300",
-    iconBg: "from-emerald-400 to-teal-600 shadow-emerald-500/35",
-    spotlight: "rgba(52, 211, 153, 0.16)",
+    badgeColor: "border-emerald-200 bg-emerald-50 text-emerald-800",
+    iconBg: "from-emerald-500 to-teal-600 shadow-emerald-500/25",
+    spotlight: "rgba(16, 185, 129, 0.12)",
   },
   {
     name: "Josh Blanchard",
@@ -50,9 +50,9 @@ const COMMITTEE_MEMBERS: CommitteeMember[] = [
     focus:
       "Directs technical architecture, MediaWiki reliability, security upgrades, and platform engineering for global readers and Justapedists.",
     icon: Cpu,
-    badgeColor: "border-sky-400/40 bg-sky-400/15 text-sky-300",
-    iconBg: "from-sky-400 to-blue-600 shadow-sky-500/35",
-    spotlight: "rgba(56, 189, 248, 0.18)",
+    badgeColor: "border-sky-200 bg-sky-50 text-sky-800",
+    iconBg: "from-sky-500 to-blue-600 shadow-sky-500/25",
+    spotlight: "rgba(14, 165, 233, 0.12)",
   },
   {
     name: "Shahadat Hossain",
@@ -60,9 +60,9 @@ const COMMITTEE_MEMBERS: CommitteeMember[] = [
     focus:
       "Guides information systems, data integrity, knowledge infrastructure, and scalable digital operations while representing community trust across Justapedia services.",
     icon: Database,
-    badgeColor: "border-cyan-400/40 bg-cyan-400/15 text-cyan-300",
-    iconBg: "from-cyan-400 to-indigo-600 shadow-cyan-500/35",
-    spotlight: "rgba(34, 211, 238, 0.18)",
+    badgeColor: "border-cyan-200 bg-cyan-50 text-cyan-800",
+    iconBg: "from-cyan-500 to-indigo-600 shadow-cyan-500/25",
+    spotlight: "rgba(6, 182, 212, 0.12)",
   },
   {
     name: "Ryan Ashe",
@@ -70,9 +70,9 @@ const COMMITTEE_MEMBERS: CommitteeMember[] = [
     focus:
       "Maintains Foundation governance records, board proceedings, and statutory compliance supporting transparent nonprofit operations.",
     icon: FileSignature,
-    badgeColor: "border-indigo-400/40 bg-indigo-400/15 text-indigo-300",
-    iconBg: "from-indigo-400 to-violet-600 shadow-indigo-500/35",
-    spotlight: "rgba(129, 140, 248, 0.18)",
+    badgeColor: "border-indigo-200 bg-indigo-50 text-indigo-800",
+    iconBg: "from-indigo-500 to-violet-600 shadow-indigo-500/25",
+    spotlight: "rgba(99, 102, 241, 0.12)",
   },
   {
     name: "Laraine Abbey-Katzev",
@@ -80,9 +80,9 @@ const COMMITTEE_MEMBERS: CommitteeMember[] = [
     focus:
       "Represents community perspectives on the Executive Committee, fostering collegiality, inclusivity, and volunteer engagement.",
     icon: Users,
-    badgeColor: "border-rose-400/40 bg-rose-400/15 text-rose-300",
-    iconBg: "from-rose-400 to-pink-600 shadow-rose-500/35",
-    spotlight: "rgba(251, 113, 133, 0.16)",
+    badgeColor: "border-rose-200 bg-rose-50 text-rose-800",
+    iconBg: "from-rose-500 to-pink-600 shadow-rose-500/25",
+    spotlight: "rgba(244, 63, 94, 0.12)",
   },
 ];
 
@@ -115,7 +115,7 @@ function CommitteeCard({
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-slate-900/65 p-6 sm:p-7 backdrop-blur-xl transition-colors duration-300 hover:border-sky-400/40 hover:shadow-2xl hover:shadow-sky-500/15"
+      className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 sm:p-7 shadow-lg shadow-slate-200/60 transition-all duration-300 hover:border-sky-300 hover:shadow-2xl hover:shadow-sky-200/50"
     >
       {/* Interactive Mouse-Following Radial Spotlight */}
       <div
@@ -129,14 +129,14 @@ function CommitteeCard({
 
       {/* Top Gradient Accent Bar */}
       <div
-        className={`pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${member.iconBg} opacity-40 transition-opacity duration-300 group-hover:opacity-100`}
+        className={`pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${member.iconBg} opacity-60 transition-opacity duration-300 group-hover:opacity-100`}
         aria-hidden="true"
       />
 
       <div className="relative z-10">
         {/* Header Row: Official Emblem + Highlighted Role Icon */}
         <div className="flex items-center justify-between gap-4">
-          <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/20 bg-white p-2 shadow-lg transition-transform duration-300 group-hover:scale-105">
+          <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-slate-200 bg-white p-2 shadow-sm transition-transform duration-300 group-hover:scale-105">
             <img
               src={DONATION_CONFIG.logoPath}
               alt={`${member.name} — Justapedia Foundation`}
@@ -162,10 +162,10 @@ function CommitteeCard({
         </div>
 
         {/* Name & Stewardship Summary */}
-        <h3 className="mt-3 text-xl font-extrabold tracking-tight text-white transition-colors group-hover:text-sky-200">
+        <h3 className="mt-3 text-xl font-extrabold tracking-tight text-slate-900 transition-colors group-hover:text-sky-800">
           {member.name}
         </h3>
-        <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
+        <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
           {member.focus}
         </p>
       </div>
@@ -177,7 +177,7 @@ export function ExecutiveCommitteeSection() {
   return (
     <section
       id="committee"
-      className="relative z-10 py-20 sm:py-28 border-t border-white/5"
+      className="relative z-10 py-20 sm:py-28 border-t border-slate-200/80"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -187,14 +187,14 @@ export function ExecutiveCommitteeSection() {
           transition={{ duration: 0.6 }}
           className="mx-auto max-w-2xl text-center"
         >
-          <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-amber-300">
+          <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-amber-700">
             <Users className="h-4 w-4" aria-hidden="true" />
             <span>Foundation Leadership</span>
           </span>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
             Executive Committee
           </h2>
-          <p className="mt-3 text-base text-slate-300 sm:text-lg">
+          <p className="mt-3 text-base text-slate-600 sm:text-lg">
             Meet the dedicated officers stewarding The Justapedia Foundation
             and its open-source encyclopedia.
           </p>

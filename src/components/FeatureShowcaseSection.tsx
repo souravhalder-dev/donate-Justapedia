@@ -33,7 +33,7 @@ const SHOWCASE_SLIDES = [
     ctaLabel: "View Feature Showcase",
     ctaHref: DONATION_CONFIG.featureShowcaseUrl,
     icon: Layers,
-    gradient: "from-sky-500/20 via-blue-600/10 to-transparent",
+    gradient: "from-sky-50 via-blue-50/40 to-white",
   },
   {
     id: "npov",
@@ -50,7 +50,7 @@ const SHOWCASE_SLIDES = [
     ctaLabel: "Read Our Guidelines",
     ctaHref: DONATION_CONFIG.policiesUrl,
     icon: Scale,
-    gradient: "from-amber-500/20 via-orange-500/10 to-transparent",
+    gradient: "from-amber-50 via-orange-50/40 to-white",
   },
   {
     id: "verifiability",
@@ -67,7 +67,7 @@ const SHOWCASE_SLIDES = [
     ctaLabel: "Explore Justapedia",
     ctaHref: DONATION_CONFIG.mainSiteUrl,
     icon: BookOpenCheck,
-    gradient: "from-emerald-500/20 via-teal-500/10 to-transparent",
+    gradient: "from-emerald-50 via-teal-50/40 to-white",
   },
   {
     id: "blp",
@@ -84,7 +84,7 @@ const SHOWCASE_SLIDES = [
     ctaLabel: "Support Editorial Integrity",
     ctaHref: "#donate",
     icon: ShieldCheck,
-    gradient: "from-indigo-500/20 via-violet-500/10 to-transparent",
+    gradient: "from-indigo-50 via-violet-50/40 to-white",
   },
 ];
 
@@ -119,7 +119,7 @@ export function FeatureShowcaseSection() {
   return (
     <section
       id="showcase"
-      className="relative z-10 py-20 sm:py-28 border-t border-white/5"
+      className="relative z-10 py-20 sm:py-28 border-t border-slate-200/80"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -130,63 +130,60 @@ export function FeatureShowcaseSection() {
           className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between"
         >
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-sky-400">
-              <Compass className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />
+            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-sky-600">
+              <Compass className="h-3.5 w-3.5 text-amber-600" aria-hidden="true" />
               <span>Animated Feature Showcase</span>
             </span>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
               What Makes Justapedia Different
             </h2>
-            <p className="mt-3 text-base text-slate-300">
+            <p className="mt-3 text-base text-slate-600">
               Explore our editorial pillars and watch our official video
               introduction before making your contribution.
             </p>
           </div>
 
-          {/* Slider Controls + Auto-Play Toggle */}
           <div className="flex items-center gap-2.5">
             <button
               type="button"
               onClick={() => setIsPaused((p) => !p)}
               aria-label={isPaused ? "Resume auto-slide" : "Pause auto-slide"}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-slate-200 transition-colors hover:border-sky-400/50 hover:bg-sky-500/15 cursor-pointer"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-sm transition-colors hover:border-sky-400 hover:bg-sky-50 cursor-pointer"
             >
               {isPaused ? (
-                <Play className="h-4 w-4 text-sky-300" />
+                <Play className="h-4 w-4 text-sky-600" />
               ) : (
-                <Pause className="h-4 w-4 text-amber-300" />
+                <Pause className="h-4 w-4 text-amber-600" />
               )}
             </button>
             <button
               type="button"
               onClick={prevSlide}
               aria-label="Previous feature slide"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-slate-200 transition-colors hover:border-sky-400/50 hover:bg-sky-500/15 cursor-pointer"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-sm transition-colors hover:border-sky-400 hover:bg-sky-50 cursor-pointer"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
-            <span className="px-2 font-mono text-xs text-slate-400">
+            <span className="px-2 font-mono text-xs text-slate-500">
               {activeIndex + 1} / {SHOWCASE_SLIDES.length}
             </span>
             <button
               type="button"
               onClick={nextSlide}
               aria-label="Next feature slide"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-slate-200 transition-colors hover:border-sky-400/50 hover:bg-sky-500/15 cursor-pointer"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-sm transition-colors hover:border-sky-400 hover:bg-sky-50 cursor-pointer"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
           </div>
         </motion.div>
 
-        {/* Interactive Split Grid: Auto-Advancing Feature Slider + Official YouTube Video */}
         <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-stretch">
           <div
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
-            className="lg:col-span-7 flex flex-col justify-between rounded-3xl border border-white/10 bg-slate-900/60 p-6 sm:p-8 backdrop-blur-xl overflow-hidden relative"
+            className="lg:col-span-7 flex flex-col justify-between rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xl shadow-slate-200/60 overflow-hidden relative"
           >
-            {/* Subtle top auto-slide progress bar */}
             {!isPaused && (
               <motion.div
                 key={`progress-${activeIndex}`}
@@ -194,7 +191,7 @@ export function FeatureShowcaseSection() {
                 animate={{ scaleX: 1 }}
                 transition={{ duration: AUTO_SLIDE_MS / 1000, ease: "linear" }}
                 style={{ transformOrigin: "left" }}
-                className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-sky-400 via-blue-500 to-amber-400"
+                className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-sky-500 via-blue-600 to-amber-500 z-20"
                 aria-hidden="true"
               />
             )}
@@ -210,22 +207,22 @@ export function FeatureShowcaseSection() {
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
-                    <span className="rounded-full border border-sky-400/30 bg-sky-500/10 px-3 py-1 font-mono text-xs font-semibold text-sky-300">
+                    <span className="rounded-full border border-sky-200 bg-sky-50 px-3 py-1 font-mono text-xs font-semibold text-sky-700">
                       {current.badge}
                     </span>
-                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/15 bg-white/5 text-amber-300">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-amber-200 bg-amber-50 text-amber-600">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
                   </div>
 
-                  <h3 className="mt-5 text-2xl font-bold text-white sm:text-3xl">
+                  <h3 className="mt-5 text-2xl font-bold text-slate-900 sm:text-3xl">
                     {current.title}
                   </h3>
-                  <p className="mt-1 text-sm font-medium text-sky-300">
+                  <p className="mt-1 text-sm font-semibold text-sky-700">
                     {current.subtitle}
                   </p>
 
-                  <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+                  <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
                     {current.description}
                   </p>
 
@@ -233,10 +230,10 @@ export function FeatureShowcaseSection() {
                     {current.highlights.map((point) => (
                       <li
                         key={point}
-                        className="flex items-start gap-2.5 text-sm text-slate-200"
+                        className="flex items-start gap-2.5 text-sm text-slate-700"
                       >
                         <span
-                          className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400"
+                          className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500"
                           aria-hidden="true"
                         />
                         <span>{point}</span>
@@ -245,7 +242,7 @@ export function FeatureShowcaseSection() {
                   </ul>
                 </div>
 
-                <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
+                <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-5">
                   <div className="flex items-center gap-2">
                     {SHOWCASE_SLIDES.map((slide, idx) => (
                       <button
@@ -255,8 +252,8 @@ export function FeatureShowcaseSection() {
                         aria-label={`Go to slide ${idx + 1}: ${slide.title}`}
                         className={`h-2 rounded-full transition-all cursor-pointer ${
                           idx === activeIndex
-                            ? "w-7 bg-sky-400"
-                            : "w-2 bg-slate-600 hover:bg-slate-400"
+                            ? "w-7 bg-sky-600"
+                            : "w-2 bg-slate-300 hover:bg-slate-400"
                         }`}
                       />
                     ))}
@@ -270,7 +267,7 @@ export function FeatureShowcaseSection() {
                         ? "noopener noreferrer"
                         : undefined
                     }
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-sky-300 hover:text-sky-200"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-sky-700 hover:text-sky-900"
                   >
                     <span>{current.ctaLabel}</span>
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -280,22 +277,21 @@ export function FeatureShowcaseSection() {
             </AnimatePresence>
 
             <div
-              className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${current.gradient} opacity-60`}
+              className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${current.gradient} opacity-80`}
               aria-hidden="true"
             />
           </div>
 
-          {/* Official YouTube Video Showcase */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="lg:col-span-5 flex flex-col justify-between rounded-3xl border border-white/10 bg-slate-900/60 p-5 sm:p-6 backdrop-blur-xl"
+            className="lg:col-span-5 flex flex-col justify-between rounded-3xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xl shadow-slate-200/60"
           >
             <div>
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-300">
+                <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-700">
                   <PlayCircle className="h-4 w-4" aria-hidden="true" />
                   <span>Watch Justapedia</span>
                 </span>
@@ -303,14 +299,14 @@ export function FeatureShowcaseSection() {
                   href={DONATION_CONFIG.youtubeWatchUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-medium text-sky-400 hover:text-sky-300"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-sky-700 hover:text-sky-900"
                 >
                   <span>YouTube Playlist</span>
                   <ExternalLink className="h-3 w-3" aria-hidden="true" />
                 </a>
               </div>
 
-              <div className="mt-4 overflow-hidden rounded-2xl border border-white/10 bg-black aspect-video shadow-lg">
+              <div className="mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 aspect-video shadow-md">
                 <iframe
                   src={DONATION_CONFIG.youtubeEmbedUrl}
                   title="Justapedia Foundation Official Video Playlist"
@@ -323,16 +319,16 @@ export function FeatureShowcaseSection() {
             </div>
 
             <div className="mt-5">
-              <h3 className="text-base font-bold text-white">
+              <h3 className="text-base font-bold text-slate-900">
                 See Our Mission in Motion
               </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
                 Browse{" "}
                 <a
                   href={DONATION_CONFIG.mainSiteUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sky-400 underline decoration-sky-400/40 underline-offset-4 hover:text-sky-300"
+                  className="text-sky-700 underline decoration-sky-400 underline-offset-4 hover:text-sky-900"
                 >
                   justapedia.org
                 </a>

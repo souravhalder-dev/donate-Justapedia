@@ -38,7 +38,6 @@ function RotatingGlobeCanvas() {
     let animationId = 0;
     let angle = 0;
 
-    // Generate Fibonacci sphere points for an even, crisp dotted globe
     const NUM_POINTS = 420;
     const points: { lat: number; lon: number; isGold: boolean }[] = [];
     const goldenAngle = Math.PI * (3 - Math.sqrt(5));
@@ -49,7 +48,6 @@ function RotatingGlobeCanvas() {
       points.push({ lat, lon, isGold: i % 11 === 0 });
     }
 
-    // Great-circle arc pairs (lat/lon endpoints)
     const arcs = [
       { lat1: 0.55, lon1: -1.7, lat2: 0.85, lon2: 0.2 },
       { lat1: 0.85, lon1: 0.2, lat2: 0.35, lon2: 1.35 },
@@ -75,38 +73,36 @@ function RotatingGlobeCanvas() {
       const radius = size * 0.39;
       const tilt = 0.25;
 
-      // Outer atmospheric ring
+      // Soft light sky-blue globe wash
       const grad = ctx.createRadialGradient(
         cx,
         cy,
-        radius * 0.75,
+        radius * 0.65,
         cx,
         cy,
-        radius * 1.18
+        radius * 1.15
       );
-      grad.addColorStop(0, "rgba(56, 189, 248, 0.08)");
-      grad.addColorStop(0.65, "rgba(37, 99, 235, 0.05)");
-      grad.addColorStop(1, "rgba(6, 10, 23, 0)");
+      grad.addColorStop(0, "rgba(14, 165, 233, 0.12)");
+      grad.addColorStop(0.7, "rgba(37, 99, 235, 0.05)");
+      grad.addColorStop(1, "rgba(255, 255, 255, 0)");
       ctx.fillStyle = grad;
       ctx.beginPath();
-      ctx.arc(cx, cy, radius * 1.18, 0, Math.PI * 2);
+      ctx.arc(cx, cy, radius * 1.15, 0, Math.PI * 2);
       ctx.fill();
 
-      // Subtle globe rim
+      // Crisp globe rim
       ctx.beginPath();
       ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-      ctx.strokeStyle = "rgba(56, 189, 248, 0.22)";
-      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = "rgba(2, 132, 199, 0.28)";
+      ctx.lineWidth = 1.4;
       ctx.stroke();
 
-      // Project & draw sphere dots
       const project = (lat: number, lon: number) => {
         const rotatedLon = lon + angle;
         const x0 = Math.cos(lat) * Math.sin(rotatedLon);
         const y0 = Math.sin(lat);
         const z0 = Math.cos(lat) * Math.cos(rotatedLon);
 
-        // Tilt around X-axis
         const y1 = y0 * Math.cos(tilt) - z0 * Math.sin(tilt);
         const z1 = y0 * Math.sin(tilt) + z0 * Math.cos(tilt);
 
@@ -119,21 +115,20 @@ function RotatingGlobeCanvas() {
 
       for (const pt of points) {
         const p = project(pt.lat, pt.lon);
-        const depth = (p.z + 1) / 2; // 0 (back) -> 1 (front)
+        const depth = (p.z + 1) / 2;
         if (p.z < -0.15) continue;
 
         const dotRadius = pt.isGold ? 1.8 + depth * 1.4 : 1.1 + depth * 1.1;
-        const alpha = 0.15 + depth * 0.75;
+        const alpha = 0.2 + depth * 0.72;
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, dotRadius, 0, Math.PI * 2);
         ctx.fillStyle = pt.isGold
-          ? `rgba(251, 191, 36, ${alpha})`
-          : `rgba(56, 189, 248, ${alpha})`;
+          ? `rgba(217, 119, 6, ${alpha})`
+          : `rgba(2, 132, 199, ${alpha})`;
         ctx.fill();
       }
 
-      // Draw animated connection arcs on front hemisphere
       for (const arc of arcs) {
         const p1 = project(arc.lat1, arc.lon1);
         const p2 = project(arc.lat2, arc.lon2);
@@ -145,15 +140,14 @@ function RotatingGlobeCanvas() {
         ctx.beginPath();
         ctx.moveTo(p1.x, p1.y);
         ctx.quadraticCurveTo(mx, my, p2.x, p2.y);
-        ctx.strokeStyle = "rgba(251, 191, 36, 0.45)";
-        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = "rgba(217, 119, 6, 0.65)";
+        ctx.lineWidth = 1.5;
         ctx.stroke();
 
-        // Highlighted endpoint hubs
         for (const end of [p1, p2]) {
           ctx.beginPath();
-          ctx.arc(end.x, end.y, 3.2, 0, Math.PI * 2);
-          ctx.fillStyle = "#FBBF24";
+          ctx.arc(end.x, end.y, 3.4, 0, Math.PI * 2);
+          ctx.fillStyle = "#D97706";
           ctx.fill();
         }
       }
@@ -188,7 +182,7 @@ export function GlobalCommunitySection() {
   return (
     <section
       id="community"
-      className="relative z-10 py-20 sm:py-28 border-t border-white/5"
+      className="relative z-10 py-20 sm:py-28 border-t border-slate-200/80"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -198,14 +192,14 @@ export function GlobalCommunitySection() {
           transition={{ duration: 0.6 }}
           className="mx-auto max-w-2xl text-center"
         >
-          <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-sky-400">
+          <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-sky-600">
             <Globe2 className="h-4 w-4" aria-hidden="true" />
             <span>Global Community</span>
           </span>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
             Together, We Can Keep Knowledge Growing.
           </h2>
-          <p className="mt-4 text-base text-slate-300 sm:text-lg">
+          <p className="mt-4 text-base text-slate-600 sm:text-lg">
             Volunteer editors, readers, and supporters across continents unite
             around a shared belief: factual, objective knowledge belongs to
             everyone.
@@ -217,30 +211,28 @@ export function GlobalCommunitySection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.7 }}
-          className="mt-12 grid items-center gap-10 rounded-3xl border border-white/10 bg-slate-900/55 p-6 sm:p-10 backdrop-blur-xl lg:grid-cols-12"
+          className="mt-12 grid items-center gap-10 rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-xl shadow-slate-200/60 lg:grid-cols-12"
         >
-          {/* Left: 3D Rotating Dotted Globe */}
           <div className="lg:col-span-5 flex items-center justify-center">
             <RotatingGlobeCanvas />
           </div>
 
-          {/* Right: Clean Global Community Pillars & CTA */}
           <div className="lg:col-span-7 space-y-5">
             {COMMUNITY_PILLARS.map((item) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.title}
-                  className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:border-sky-400/30 hover:bg-white/[0.05]"
+                  className="flex items-start gap-4 rounded-2xl border border-slate-200 bg-slate-50/80 p-4 transition-colors hover:border-sky-300 hover:bg-sky-50/40"
                 >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-sky-400/25 bg-sky-500/15 text-sky-300">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-sky-200 bg-white text-sky-600 shadow-sm">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <div>
-                    <h3 className="text-base font-bold text-white">
+                    <h3 className="text-base font-bold text-slate-900">
                       {item.title}
                     </h3>
-                    <p className="mt-1 text-sm leading-relaxed text-slate-300">
+                    <p className="mt-1 text-sm leading-relaxed text-slate-600">
                       {item.text}
                     </p>
                   </div>
@@ -249,12 +241,12 @@ export function GlobalCommunitySection() {
             })}
 
             <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-500">
                 Help sustain global access—every contribution counts.
               </p>
               <a
                 href="#donate"
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-sky-500 to-blue-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-sky-500/25 transition-transform hover:scale-[1.03]"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-sky-600 to-blue-700 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-sky-600/25 transition-transform hover:scale-[1.03]"
               >
                 <Heart className="h-4 w-4 fill-current" aria-hidden="true" />
                 <span>Support the Mission</span>

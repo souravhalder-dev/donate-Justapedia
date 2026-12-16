@@ -68,8 +68,8 @@ export function Navbar() {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled || mobileOpen
-          ? "bg-[#060a17]/95 backdrop-blur-xl border-b border-white/10 shadow-lg shadow-black/25"
-          : "bg-transparent border-b border-transparent"
+          ? "bg-white/95 backdrop-blur-xl border-b border-slate-200 shadow-sm"
+          : "bg-white/75 backdrop-blur-md border-b border-transparent"
       }`}
     >
       <nav
@@ -79,7 +79,7 @@ export function Navbar() {
         <a
           href="#hero"
           onClick={(e) => scrollToSection(e, "hero")}
-          className="shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded-lg"
+          className="shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 rounded-lg"
         >
           <JustapediaLogo showSubtext />
         </a>
@@ -94,17 +94,17 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 onClick={(e) => scrollToSection(e, item.id)}
-                className={`group inline-flex items-center gap-2 rounded-full px-3 py-1.5 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                className={`group inline-flex items-center gap-2 rounded-full px-3 py-1.5 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 ${
                   isActive
-                    ? "bg-sky-500/15 text-white border border-sky-400/30"
-                    : "text-slate-300 border border-transparent hover:bg-white/5 hover:text-white"
+                    ? "bg-sky-50 text-sky-900 border border-sky-200 shadow-sm"
+                    : "text-slate-600 border border-transparent hover:bg-slate-100 hover:text-slate-900"
                 }`}
               >
                 <span
                   className={`flex h-6 w-6 items-center justify-center rounded-lg border transition-all ${
                     isActive
-                      ? "border-amber-400/50 bg-amber-400/20 text-amber-300"
-                      : "border-sky-400/25 bg-sky-500/15 text-sky-300 group-hover:border-amber-400/50 group-hover:bg-amber-400/20 group-hover:text-amber-300"
+                      ? "border-sky-300 bg-sky-500 text-white"
+                      : "border-sky-200 bg-sky-50 text-sky-600 group-hover:border-amber-300 group-hover:bg-amber-50 group-hover:text-amber-600"
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -120,7 +120,7 @@ export function Navbar() {
           <a
             href="#donate"
             onClick={(e) => scrollToSection(e, "donate")}
-            className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-gradient-to-r from-sky-500 to-blue-600 px-3.5 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-sky-500/25 transition-all hover:scale-[1.03] hover:shadow-sky-400/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
+            className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-gradient-to-r from-sky-600 to-blue-700 px-3.5 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-semibold text-white shadow-md shadow-sky-600/25 transition-all hover:scale-[1.03] hover:shadow-sky-600/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
           >
             <Heart className="h-3.5 w-3.5 sm:h-4 sm:w-4 fill-current" aria-hidden="true" />
             <span>Donate</span>
@@ -132,7 +132,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-slate-200 transition-colors hover:bg-white/10 lg:hidden cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+            className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-700 transition-colors hover:bg-slate-100 lg:hidden cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" />
@@ -151,7 +151,7 @@ export function Navbar() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.22, ease: "easeOut" }}
-            className="overflow-hidden border-t border-white/10 bg-[#060a17]/98 lg:hidden"
+            className="overflow-hidden border-t border-slate-200 bg-white lg:hidden"
           >
             <div className="mx-auto flex max-w-6xl flex-col gap-1.5 px-4 py-4">
               {NAV_ITEMS.map((item) => {
@@ -164,15 +164,15 @@ export function Navbar() {
                     onClick={(e) => scrollToSection(e, item.id)}
                     className={`flex items-center gap-3 rounded-xl border px-4 py-3 text-sm font-medium transition-colors ${
                       isActive
-                        ? "border-sky-400/40 bg-sky-500/15 text-white"
-                        : "border-white/10 bg-white/[0.03] text-slate-200 hover:bg-white/10 hover:text-white"
+                        ? "border-sky-300 bg-sky-50 text-sky-900"
+                        : "border-slate-200 bg-slate-50/70 text-slate-700 hover:bg-slate-100 hover:text-slate-900"
                     }`}
                   >
                     <span
                       className={`flex h-7 w-7 items-center justify-center rounded-lg border ${
                         isActive
-                          ? "border-amber-400/50 bg-amber-400/20 text-amber-300"
-                          : "border-sky-400/25 bg-sky-500/15 text-sky-300"
+                          ? "border-sky-400 bg-sky-600 text-white"
+                          : "border-sky-200 bg-sky-100/70 text-sky-700"
                       }`}
                     >
                       <Icon className="h-4 w-4" aria-hidden="true" />

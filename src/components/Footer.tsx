@@ -48,31 +48,31 @@ const SOCIAL_LINKS: {
     id: "facebook",
     label: "Facebook",
     href: DONATION_CONFIG.socials.facebook,
-    hoverColor: "hover:border-blue-400/50 hover:bg-blue-500/15 hover:text-blue-300",
+    hoverColor: "hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700",
   },
   {
     id: "x",
     label: "X (Twitter)",
     href: DONATION_CONFIG.socials.x,
-    hoverColor: "hover:border-slate-300/50 hover:bg-white/15 hover:text-white",
+    hoverColor: "hover:border-slate-400 hover:bg-slate-100 hover:text-slate-900",
   },
   {
     id: "linkedin",
     label: "LinkedIn",
     href: DONATION_CONFIG.socials.linkedin,
-    hoverColor: "hover:border-sky-400/50 hover:bg-sky-500/15 hover:text-sky-300",
+    hoverColor: "hover:border-sky-300 hover:bg-sky-50 hover:text-sky-700",
   },
   {
     id: "github",
     label: "GitHub",
     href: DONATION_CONFIG.socials.github,
-    hoverColor: "hover:border-slate-400/50 hover:bg-slate-500/20 hover:text-white",
+    hoverColor: "hover:border-slate-400 hover:bg-slate-100 hover:text-slate-900",
   },
   {
     id: "youtube",
     label: "YouTube",
     href: DONATION_CONFIG.socials.youtube,
-    hoverColor: "hover:border-red-400/50 hover:bg-red-500/15 hover:text-red-300",
+    hoverColor: "hover:border-red-300 hover:bg-red-50 hover:text-red-700",
   },
 ];
 
@@ -80,15 +80,15 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative z-10 border-t border-white/10 bg-[#040711]/95 py-14 backdrop-blur-xl">
+    <footer className="relative z-10 border-t border-slate-200 bg-slate-50 py-14">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Final Compelling CTA Banner inside Footer */}
-        <div className="mb-12 flex flex-col items-start justify-between gap-6 rounded-3xl border border-sky-400/20 bg-gradient-to-r from-sky-500/10 via-blue-600/10 to-amber-500/10 p-6 sm:flex-row sm:items-center sm:p-8">
+        <div className="mb-12 flex flex-col items-start justify-between gap-6 rounded-3xl border border-sky-200 bg-gradient-to-r from-sky-50 via-white to-amber-50 p-6 shadow-md sm:flex-row sm:items-center sm:p-8">
           <div>
-            <h2 className="text-xl font-bold text-white sm:text-2xl">
+            <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
               Ready to Keep Knowledge Free to the World?
             </h2>
-            <p className="mt-1 text-sm text-slate-300">
+            <p className="mt-1 text-sm text-slate-600">
               Set up a small monthly gift or make a tax-deductible, fee-free
               contribution through PayPal Giving Fund.
             </p>
@@ -98,7 +98,7 @@ export function Footer() {
               href={DONATION_CONFIG.paypalUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-sky-500 to-blue-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-sky-500/25 transition-transform hover:scale-[1.03]"
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-sky-600 to-blue-700 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-sky-600/20 transition-transform hover:scale-[1.03]"
             >
               <Heart className="h-4 w-4 fill-current" aria-hidden="true" />
               <span>Donate via PayPal</span>
@@ -107,7 +107,7 @@ export function Footer() {
               href={DONATION_CONFIG.paypalGivingFundUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-amber-400/10 px-5 py-3 text-sm font-semibold text-amber-200 transition-colors hover:bg-amber-400/20"
+              className="inline-flex items-center gap-2 rounded-full border border-amber-300 bg-amber-50 px-5 py-3 text-sm font-semibold text-amber-900 transition-colors hover:bg-amber-100"
             >
               <span>PayPal Giving Fund (No Fee)</span>
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -118,7 +118,7 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
             <JustapediaLogo showSubtext />
-            <p className="mt-4 text-sm leading-relaxed text-slate-400">
+            <p className="mt-4 text-sm leading-relaxed text-slate-600">
               Operated by The Justapedia Foundation, a Section 501(c)(3)
               nonprofit educational organization dedicated to providing an
               open-source, fact-based, objective encyclopedia free to the world
@@ -132,16 +132,16 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-3">
-            <h3 className="text-xs font-semibold uppercase tracking-widest text-slate-400">
+            <h3 className="text-xs font-semibold uppercase tracking-widest text-slate-500">
               Platform &amp; Policies
             </h3>
-            <ul className="mt-3 space-y-2 text-sm text-slate-300">
+            <ul className="mt-3 space-y-2 text-sm text-slate-700">
               <li>
                 <a
                   href={DONATION_CONFIG.mainSiteUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:text-sky-300"
+                  className="inline-flex items-center gap-1.5 hover:text-sky-700"
                 >
                   <span>Visit Justapedia</span>
                   <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -152,7 +152,7 @@ export function Footer() {
                   href={DONATION_CONFIG.policiesUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-sky-300"
+                  className="hover:text-sky-700"
                 >
                   Policies &amp; Guidelines
                 </a>
@@ -162,7 +162,7 @@ export function Footer() {
                   href={DONATION_CONFIG.dmcaFoundationUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-sky-300"
+                  className="hover:text-sky-700"
                 >
                   DMCA Policy
                 </a>
@@ -172,7 +172,7 @@ export function Footer() {
                   href={DONATION_CONFIG.termsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-sky-300"
+                  className="hover:text-sky-700"
                 >
                   Terms of Use
                 </a>
@@ -181,7 +181,7 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-4">
-            <h3 className="text-xs font-semibold uppercase tracking-widest text-slate-400">
+            <h3 className="text-xs font-semibold uppercase tracking-widest text-slate-500">
               Connect With Us
             </h3>
             <div className="mt-3 flex flex-wrap gap-2.5">
@@ -193,7 +193,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   aria-label={social.label}
                   title={social.label}
-                  className={`inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-medium text-slate-200 transition-all ${social.hoverColor}`}
+                  className={`inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 shadow-sm transition-all ${social.hoverColor}`}
                 >
                   <SocialIcon name={social.id} />
                   <span>{social.label}</span>
@@ -203,22 +203,22 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-3 border-t border-slate-200 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; {year} The Justapedia Foundation. All rights reserved.
           </p>
-          <p className="text-slate-400">
+          <p className="text-slate-600">
             Developed by{" "}
-            <span className="font-semibold text-slate-200">Sourav</span>{" "}
+            <span className="font-semibold text-slate-900">Sourav</span>{" "}
             &bull;{" "}
             <a
               href="mailto:skhsouravhalder@gmail.com"
-              className="text-sky-400 hover:text-sky-300 underline decoration-sky-400/40 underline-offset-4"
+              className="text-sky-700 hover:text-sky-900 underline decoration-sky-400 underline-offset-4"
             >
               skhsouravhalder@gmail.com
             </a>
           </p>
-          <p className="font-medium text-slate-400">
+          <p className="font-medium text-slate-600">
             Built with passion for free knowledge.
           </p>
         </div>
