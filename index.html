@@ -4,34 +4,45 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Justapedia – Support Our Mission | Donate to Keep Knowledge Free</title>
+    <link rel="canonical" href="https://donate-iota-blue.vercel.app/" />
     <link rel="icon" type="image/png" href="/justapedia-logo.png" />
     <link rel="apple-touch-icon" href="/justapedia-logo.png" />
+    <meta name="theme-color" content="#060a17" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
     <meta
       name="description"
-      content="Donate to The Justapedia Foundation, a Section 501(c)(3) nonprofit educational organization keeping Justapedia—an open-source, fact-based, objective encyclopedia—free to the world in perpetuity."
+      content="Support The Justapedia Foundation, a Section 501(c)(3) nonprofit educational organization. Donate via PayPal or PayPal Giving Fund to keep Justapedia—an open-source, fact-based, objective encyclopedia—free to the world in perpetuity."
     />
     <meta
       name="keywords"
-      content="Justapedia, Justapedia Foundation, Donate to Justapedia, PayPal Giving Fund, Free Knowledge, Open Source Encyclopedia, 501(c)(3) Nonprofit, Objective Encyclopedia"
+      content="Justapedia, Justapedia Foundation, Donate to Justapedia, Support Justapedia, PayPal Giving Fund, Free Knowledge, Open Source Encyclopedia, Objective Encyclopedia, 501(c)(3) Nonprofit, Neutral Point of View, Justapedists"
     />
     <meta
       property="og:title"
-      content="Justapedia – Support Our Mission | Keep Knowledge Free"
+      content="Justapedia – Support Our Mission | Donate to Keep Knowledge Free"
     />
     <meta
       property="og:description"
-      content="Every contribution helps The Justapedia Foundation maintain its servers, improve MediaWiki infrastructure, and keep objective knowledge freely available worldwide."
+      content="Every contribution helps The Justapedia Foundation maintain its servers, improve MediaWiki infrastructure, and keep objective, fact-based knowledge freely available worldwide."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="/justapedia-logo.png" />
+    <meta property="og:url" content="https://donate-iota-blue.vercel.app/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://donate-iota-blue.vercel.app/justapedia-logo.png" />
+    <meta property="og:image:alt" content="The Justapedia Foundation official emblem" />
     <meta property="og:site_name" content="The Justapedia Foundation" />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@JustapediaF" />
-    <meta name="twitter:title" content="Justapedia – Support Our Mission" />
+    <meta name="twitter:title" content="Justapedia – Support Our Mission | Keep Knowledge Free" />
     <meta
       name="twitter:description"
-      content="Help us keep objective, fact-based knowledge free for everyone in perpetuity."
+      content="Help The Justapedia Foundation keep objective, fact-based encyclopedic knowledge free for everyone in perpetuity."
     />
+    <meta name="twitter:image" content="https://donate-iota-blue.vercel.app/justapedia-logo.png" />
+    <meta name="twitter:image:alt" content="The Justapedia Foundation official emblem" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -41,29 +52,74 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "NGO",
-        "name": "The Justapedia Foundation",
-        "alternateName": "Justapedia",
-        "url": "https://justapedia.org",
-        "logo": "/justapedia-logo.png",
-        "foundingDate": "2022-10",
-        "founder": {
-          "@type": "Person",
-          "name": "Betty Wills"
-        },
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "500 Rhoades Ln.",
-          "addressLocality": "Springtown",
-          "addressRegion": "TX",
-          "postalCode": "76126",
-          "addressCountry": "US"
-        },
-        "sameAs": [
-          "https://www.facebook.com/JustapediaFoundation",
-          "https://x.com/JustapediaF",
-          "https://www.linkedin.com/company/justapedia",
-          "https://github.com/Justapedia"
+        "@graph": [
+          {
+            "@type": ["NGO", "EducationalOrganization"],
+            "@id": "https://justapedia.org/#organization",
+            "name": "The Justapedia Foundation",
+            "alternateName": "Justapedia",
+            "url": "https://justapedia.org",
+            "logo": "https://donate-iota-blue.vercel.app/justapedia-logo.png",
+            "foundingDate": "2022-10",
+            "nonprofitStatus": "Nonprofit501c3",
+            "founder": {
+              "@type": "Person",
+              "name": "Betty Wills"
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "500 Rhoades Ln.",
+              "addressLocality": "Springtown",
+              "addressRegion": "TX",
+              "postalCode": "76126",
+              "addressCountry": "US"
+            },
+            "sameAs": [
+              "https://www.facebook.com/JustapediaFoundation",
+              "https://x.com/JustapediaF",
+              "https://www.linkedin.com/company/justapedia",
+              "https://github.com/Justapedia",
+              "https://www.youtube.com/watch?v=_HPHutIbTmA&list=PLUj1WvmVjKYN6CvK9zkOmk1oIvbW_a2BZ"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://donate-iota-blue.vercel.app/#website",
+            "url": "https://donate-iota-blue.vercel.app/",
+            "name": "Justapedia – Support Our Mission",
+            "publisher": {
+              "@id": "https://justapedia.org/#organization"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is my donation to The Justapedia Foundation tax-deductible?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. The Justapedia Foundation is a Section 501(c)(3) nonprofit educational organization dedicated to operating Justapedia free to the world in perpetuity."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I donate with zero transaction fees?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You can contribute through our official PayPal Giving Fund charity page, which provides tax-deductible giving with no transaction fees."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do donations support Justapedia?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Contributions fund server hosting, MediaWiki upgrades and security, global knowledge accessibility, and new editorial tools for volunteer Justapedists."
+                }
+              }
+            ]
+          }
         ]
       }
     </script>

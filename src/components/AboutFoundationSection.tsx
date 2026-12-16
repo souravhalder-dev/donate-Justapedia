@@ -39,14 +39,6 @@ const STANDARDS = [
   },
 ];
 
-const LEADERSHIP = [
-  { name: "Betty Wills", role: "Founder, CEO / President" },
-  { name: "Sean Fussell", role: "Vice-President / Treasurer" },
-  { name: "Josh Blanchard", role: "Chief Technology Officer" },
-  { name: "Ryan Ashe", role: "Secretary" },
-  { name: "Laraine Abbey-Katzev", role: "Member at Large" },
-];
-
 export function AboutFoundationSection() {
   return (
     <section
@@ -98,28 +90,6 @@ export function AboutFoundationSection() {
               , Justapedia demonstrates how balanced sourcing and objective
               editorial standards elevate public understanding.
             </p>
-
-            {/* Executive Committee */}
-            <div className="mt-8 rounded-2xl border border-white/10 bg-slate-900/50 p-5 backdrop-blur-md">
-              <h3 className="text-xs font-semibold uppercase tracking-widest text-slate-400">
-                Executive Committee
-              </h3>
-              <ul className="mt-3 space-y-2 text-sm">
-                {LEADERSHIP.map((leader) => (
-                  <li
-                    key={leader.name}
-                    className="flex flex-wrap items-baseline justify-between gap-x-2 border-b border-white/5 pb-1.5 last:border-b-0 last:pb-0"
-                  >
-                    <span className="font-semibold text-slate-100">
-                      {leader.name}
-                    </span>
-                    <span className="text-xs text-slate-400">
-                      {leader.role}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
           </motion.div>
 
           {/* Right Standards Grid */}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://donate-iota-blue.vercel.app/sitemap.xml
