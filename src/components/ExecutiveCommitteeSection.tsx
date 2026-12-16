@@ -56,9 +56,9 @@ const COMMITTEE_MEMBERS: CommitteeMember[] = [
   },
   {
     name: "Shahadat Hossain",
-    role: "Chief Information Officer",
+    role: "Community Trustee, Chief Information Officer",
     focus:
-      "Guides information systems, data integrity, knowledge infrastructure, and scalable digital operations across Justapedia services.",
+      "Guides information systems, data integrity, knowledge infrastructure, and scalable digital operations while representing community trust across Justapedia services.",
     icon: Database,
     badgeColor: "border-cyan-400/40 bg-cyan-400/15 text-cyan-300",
     iconBg: "from-cyan-400 to-indigo-600 shadow-cyan-500/35",
