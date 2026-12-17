@@ -167,7 +167,7 @@ export function TrustTransparencySection() {
                       statutory notices under 17 U.S.C. &sect; 512(c)(3)(A) may
                       be sent to Justapedia&apos;s designated DMCA agent at{" "}
                       <span className="text-slate-900 font-medium">
-                        500 Rhoades Ln., Springtown, TX 76126
+                        500 Rhoades Ln., Springtown, TX 76082
                       </span>
                       .
                     </p>

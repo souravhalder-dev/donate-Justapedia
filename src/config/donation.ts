@@ -26,7 +26,7 @@ export const DONATION_CONFIG = {
   address: {
     line1: "Justapedia Foundation",
     line2: "500 Rhoades Ln.",
-    cityStateZip: "Springtown, TX 76126",
+    cityStateZip: "Springtown, TX 76082",
   },
   mainSiteUrl: "https://justapedia.org/",
   policiesUrl: "https://justapedia.org/wiki/Justapedia:Policies_and_guidelines",
